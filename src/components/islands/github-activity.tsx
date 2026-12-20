@@ -137,7 +137,12 @@ const CalendarGrid = memo(function CalendarGrid({
       {Array.from({ length: calendar.weekCount }, (_, column) => (
         <div
           key={column}
-          role="row"
+          // A week of only future days has no cells to read, so it leaves the grid's tree.
+          {...(calendar.days
+            .slice(column * 7, column * 7 + 7)
+            .some((d) => d.inRange)
+            ? { role: "row" }
+            : { role: "presentation", "aria-hidden": true })}
           className={styles.col}
           style={{ animationDelay: colDelay(column) }}
         >
