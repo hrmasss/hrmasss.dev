@@ -21,10 +21,10 @@ const rowBase = "group micro-transition flex min-h-11 items-center gap-2 rounded
           <ul class="ml-2 min-h-0 overflow-hidden">
             {group.items.map((item) => {
               const text = (
-                <span class="min-w-0 flex-1 truncate text-sm font-medium transition-colors group-hover:text-primary group-focus-visible:text-primary">
+                <span class="min-w-0 flex-1 text-sm font-medium transition-colors group-hover:text-primary group-focus-visible:text-primary sm:truncate">
                   <span class={`inline font-medium text-foreground ${item.href ? "group-hover:text-primary group-focus-visible:text-primary" : ""}`}>{item.title}</span>
                   <span class="ml-1.5 inline-block rounded-full border border-border px-1.5 py-0.5 align-[0.1em] font-mono text-[9px] leading-3 font-medium text-muted-foreground">{item.at}</span>
-                  <span class="ml-2 inline font-normal text-muted-foreground md:ml-4">{item.summary}</span>
+                  <span class="block truncate font-normal text-muted-foreground sm:ml-2 sm:inline md:ml-4">{item.summary}</span>
                 </span>
               );
               return (
