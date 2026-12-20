@@ -28,7 +28,7 @@ export const work: { year: string; items: WorkItem[] }[] = [
   {
     year: "2026",
     items: [
-      { title: "Oppora AI", summary: "Lead data and email infrastructure for AI sales" },
+      { title: "Oppora AI", summary: "Lead and email data pipelines" },
       { title: "Sailor Search", summary: "Search API for agents and RAG" },
       {
         title: "Heimdall",
@@ -40,7 +40,7 @@ export const work: { year: string; items: WorkItem[] }[] = [
   {
     year: "2025",
     items: [
-      { title: "ProTrac", summary: "Live production tracking for garment factories" },
+      { title: "ProTrac", summary: "Live tracking for garment factories" },
       { title: "TrueSpec", summary: "Order intelligence for raw materials" },
     ],
   },
