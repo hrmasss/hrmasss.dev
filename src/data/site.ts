@@ -30,7 +30,7 @@ export const work: { year: string; items: WorkItem[] }[] = [
     year: "2026",
     items: [
       { title: "AUREV", at: "SubscriptionPro", summary: "Private AI travel concierge for UHNW clients", href: "https://aurev.ai/" },
-      { title: "Soluta", at: "SubscriptionPro", summary: "Agri-fintech: livestock, crop disease ML, weather", href: "https://soluta.co/" },
+      { title: "Soluta", at: "SubscriptionPro", summary: "Agri-fintech: cattle, crop disease ML, weather", href: "https://soluta.co/" },
       { title: "Alveta", at: "SubscriptionPro", summary: "Multi-model AI chat platform", href: "https://alveta.ai/" },
       { title: "Oppora AI", at: "SoftStandard", summary: "Lead and email data pipelines" },
       { title: "Sailor Search", at: "SoftStandard", summary: "Search API for agents and RAG" },
