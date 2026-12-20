@@ -1,5 +1,5 @@
 import { getCollection } from "astro:content";
-import { site, hero, work, contributed, openSource, experience } from "../data/site";
+import { site, hero, work, openSource, experience } from "../data/site";
 
 export async function GET() {
   const posts = await getCollection("blog", ({ data }) => !data.draft);
@@ -11,10 +11,7 @@ export async function GET() {
     `${hero.headline.join(" ")} ${hero.description}`,
     "",
     "## Work",
-    ...work.flatMap((g) => g.items.map((i) => `- ${i.title} (${g.year}): ${i.summary}${i.href ? ` (${i.href})` : ""}`)),
-    "",
-    "## Contributed to",
-    ...contributed.map((p) => `- [${p.title}](${p.href}): ${p.description}`),
+    ...work.flatMap((g) => g.items.map((i) => `- ${i.title} (${i.at}, ${g.year}): ${i.summary}${i.href ? ` (${i.href})` : ""}`)),
     "",
     "## Experience",
     ...experience.map((e) => `- ${e.company}: ${e.role}, ${e.years}`),

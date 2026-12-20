@@ -22,26 +22,26 @@ export const hero = {
     "APIs, data pipelines and agent workflows, plus the screens people use to run them. Nearly three years in production, from a garment factory floor to B2B sales data.",
 };
 
-export type WorkItem = { title: string; summary: string; href?: string };
+// One list by year. `at` is where it was built; `href` only where a live site or public repo exists.
+export type WorkItem = { title: string; at: string; summary: string; href?: string };
 
 export const work: { year: string; items: WorkItem[] }[] = [
   {
     year: "2026",
     items: [
-      { title: "Oppora AI", summary: "Lead and email data pipelines" },
-      { title: "Sailor Search", summary: "Search API for agents and RAG" },
-      {
-        title: "Heimdall",
-        summary: "Social media automation backend",
-        href: "https://github.com/hrmasss/heimdall",
-      },
+      { title: "AUREV", at: "SubscriptionPro", summary: "Private AI travel concierge for UHNW clients", href: "https://aurev.ai/" },
+      { title: "Soluta", at: "SubscriptionPro", summary: "Agri-fintech: livestock, crop disease ML, weather", href: "https://soluta.co/" },
+      { title: "Alveta", at: "SubscriptionPro", summary: "Multi-model AI chat platform", href: "https://alveta.ai/" },
+      { title: "Oppora AI", at: "SoftStandard", summary: "Lead and email data pipelines" },
+      { title: "Sailor Search", at: "SoftStandard", summary: "Search API for agents and RAG" },
+      { title: "Heimdall", at: "Open source", summary: "Social media automation backend", href: "https://github.com/hrmasss/heimdall" },
     ],
   },
   {
     year: "2025",
     items: [
-      { title: "ProTrac", summary: "Live tracking for garment factories" },
-      { title: "TrueSpec", summary: "Order intelligence for raw materials" },
+      { title: "ProTrac", at: "Humana", summary: "Live tracking for garment factories" },
+      { title: "TrueSpec", at: "Humana", summary: "Order intelligence for raw materials" },
     ],
   },
 ];
@@ -72,30 +72,6 @@ export const openSource = [
     description: "A pure-CSS React tournament bracket that renders right in Safari.",
     href: "https://hrmasss.github.io/bracketkit/",
     sticker: "bookshelf",
-  },
-];
-
-// Products I worked on inside other teams. Links go to the products, not to code.
-export const contributed = [
-  {
-    title: "AUREV",
-    description:
-      "Privacy layer for ultra-high-net-worth clients: personal data becomes tokens before any model or tool sees it, released on a need-to-know basis. Plus a bespoke AI service that remembers each client's profile, preferences and habits.",
-    href: "https://aurev.ai/",
-    sticker: "/images/stickers/earth.svg",
-  },
-  {
-    title: "Soluta",
-    description:
-      "Agri-fintech platform. My part: the cattle farming module, and the ML and AI work on crop disease detection and weather-based advice for farmers.",
-    href: "https://soluta.co/",
-    sticker: "/images/stickers/flower-yellow.svg",
-  },
-  {
-    title: "Alveta",
-    description: "Multi-model AI chat platform: chat with models from several providers in one place. I work on it now.",
-    href: "https://alveta.ai/",
-    sticker: "/images/stickers/crt-monitor.svg",
   },
 ];
 

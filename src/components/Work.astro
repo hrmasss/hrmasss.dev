@@ -23,6 +23,7 @@ const rowBase = "group micro-transition flex min-h-11 items-center gap-2 rounded
               const text = (
                 <span class="min-w-0 flex-1 truncate text-sm font-medium transition-colors group-hover:text-primary group-focus-visible:text-primary">
                   <span class={`inline font-medium text-foreground ${item.href ? "group-hover:text-primary group-focus-visible:text-primary" : ""}`}>{item.title}</span>
+                  <span class="ml-1.5 inline-block rounded-full border border-border px-1.5 py-0.5 align-[0.1em] font-mono text-[9px] leading-3 font-medium text-muted-foreground">{item.at}</span>
                   <span class="ml-2 inline font-normal text-muted-foreground md:ml-4">{item.summary}</span>
                 </span>
               );
@@ -31,7 +32,7 @@ const rowBase = "group micro-transition flex min-h-11 items-center gap-2 rounded
                   {item.href ? (
                     <a class={`${rowBase} hover:bg-muted/40 focus-visible:bg-muted/40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/20`} href={item.href} target="_blank" rel="noopener noreferrer">
                       {text}
-                      <span class="sr-only"> (code on GitHub, opens in a new tab)</span>
+                      <span class="sr-only"> (opens {new URL(item.href).hostname} in a new tab)</span>
                       <span aria-hidden="true" class="inline-flex shrink-0 text-muted-foreground/30 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary group-focus-visible:-translate-y-0.5 group-focus-visible:translate-x-0.5 group-focus-visible:text-primary">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" class="size-4"><use href="#si-arrow-up-right"></use></svg>
                       </span>
