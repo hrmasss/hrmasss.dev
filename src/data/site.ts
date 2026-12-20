@@ -40,6 +40,7 @@ export const work: { year: string; items: WorkItem[] }[] = [
   {
     year: "2025",
     items: [
+      { title: "Oppora Marketing", at: "SoftStandard", summary: "R&D lead for an AI marketing product" },
       { title: "ProTrac", at: "Humana", summary: "Live tracking for garment factories" },
       { title: "TrueSpec", at: "Humana", summary: "Order intelligence for raw materials" },
     ],
