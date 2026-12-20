@@ -75,6 +75,30 @@ export const openSource = [
   },
 ];
 
+// Products I worked on inside other teams. Links go to the products, not to code.
+export const contributed = [
+  {
+    title: "AUREV",
+    description:
+      "Privacy layer for ultra-high-net-worth clients: personal data becomes tokens before any model or tool sees it, released on a need-to-know basis. Plus a bespoke AI service that remembers each client's profile, preferences and habits.",
+    href: "https://aurev.ai/",
+    sticker: "/images/stickers/earth.svg",
+  },
+  {
+    title: "Soluta",
+    description:
+      "Agri-fintech platform. My part: the cattle farming module, and the ML and AI work on crop disease detection and weather-based advice for farmers.",
+    href: "https://soluta.co/",
+    sticker: "/images/stickers/flower-yellow.svg",
+  },
+  {
+    title: "Alveta",
+    description: "Multi-model AI chat platform: chat with models from several providers in one place. I work on it now.",
+    href: "https://alveta.ai/",
+    sticker: "/images/stickers/crt-monitor.svg",
+  },
+];
+
 export const about = [
   {
     lead: "I'm Hojayfa. I build backends and AI systems",
@@ -93,6 +117,12 @@ export const about = [
   },
 ];
 
+// One line, easy to drop: delete this and the About list loses its last item.
+export const forwardDeployed = {
+  lead: "Most of my work has been forward-deployed",
+  body: "built next to the people who use it, on the factory floor and beside the CEO whose project it was.",
+};
+
 export const experience = [
   { company: "SubscriptionPro", role: "Senior Full Stack Developer", years: "2026-now" },
   { company: "SoftStandard Solutions", role: "Software Engineer", years: "2025-26" },
@@ -101,8 +131,8 @@ export const experience = [
 ];
 
 export const footer = {
-  quote: "The soul becomes dyed with the color of its thoughts.",
-  quoteBy: "Marcus Aurelius",
+  quote: "Simplicity is prerequisite for reliability.",
+  quoteBy: "Edsger W. Dijkstra",
   presenceTitle: "Hojayfa Rahman",
   presenceLine: "Backend, AI systems, full-stack.",
 };

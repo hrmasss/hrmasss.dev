@@ -19,7 +19,7 @@ export async function GET() {
   <rect width="1200" height="630" fill="url(#dots)" opacity="0.6"/>
   <rect x="64" y="64" width="1072" height="502" rx="28" fill="#ffffff" stroke="#e5e5e5" stroke-width="2"/>
   <image x="96" y="96" width="112" height="112" clip-path="url(#av)" xlink:href="data:image/jpeg;base64,${avatar}" style="filter:grayscale(1)"/>
-  <g transform="translate(1000 96) scale(2.6)" shape-rendering="crispEdges">${logoInner}</g>
+  <g transform="translate(1000 96) scale(6.5)" shape-rendering="crispEdges">${logoInner}</g>
   <text x="96" y="330" font-family="DejaVu Serif, Georgia, serif" font-style="italic" font-size="84" fill="#171717">${esc(site.name)}</text>
   <text x="96" y="410" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" font-size="40" fill="#171717">${esc(hero.headline.join(" "))}</text>
   <text x="96" y="500" font-family="DejaVu Sans Mono, monospace" font-size="26" fill="#737373">hrmasss.dev · ${esc(site.location)}</text>

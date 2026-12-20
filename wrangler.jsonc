@@ -8,6 +8,11 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
+  // Custom domains, so every deploy keeps them attached. The deploy token can edit this zone only.
+  "routes": [
+    { "pattern": "hrmasss.dev", "custom_domain": true },
+    { "pattern": "www.hrmasss.dev", "custom_domain": true }
+  ],
   "workers_dev": true,
   "preview_urls": true
 }

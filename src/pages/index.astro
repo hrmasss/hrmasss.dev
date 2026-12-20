@@ -5,6 +5,7 @@ import Hero from "../components/Hero.astro";
 import Work from "../components/Work.astro";
 import Socials from "../components/Socials.astro";
 import OpenSource from "../components/OpenSource.astro";
+import Contributed from "../components/Contributed.astro";
 import Stack from "../components/Stack.astro";
 import About from "../components/About.astro";
 import Experience from "../components/Experience.astro";
@@ -15,6 +16,7 @@ const hasPosts = (await getCollection("blog", ({ data }) => !data.draft)).length
 const sections = [
   { id: "hero", label: "Top" },
   { id: "projects", label: "Work" },
+  { id: "contributed", label: "Contributed" },
   { id: "socials", label: "Socials" },
   { id: "open-source", label: "Open source" },
   { id: "skills", label: "Stack" },
@@ -26,6 +28,7 @@ const sections = [
 <Base sections={sections}>
   <div id="hero" class="bg-background scroll-mt-20"><Hero /></div>
   <div id="projects" class="relative bg-background scroll-mt-20"><Work /></div>
+  <div id="contributed" class="relative bg-background scroll-mt-20"><Contributed /></div>
   <div id="socials" class="relative bg-background scroll-mt-20"><Socials /></div>
   <div id="open-source" class="relative bg-background scroll-mt-20"><OpenSource /></div>
   <div id="skills" class="relative bg-background scroll-mt-20"><Stack /></div>

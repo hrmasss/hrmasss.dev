@@ -1,12 +1,11 @@
 // Fails the build if the output carries any trace of the original design's author or its
-// leftovers. The one allowed mention is the credit line in the footer.
+// leftovers. The MIT notice lives in LICENSE, which is not part of the built site.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const DIST = new URL("../dist/", import.meta.url).pathname;
-const ALLOWED = "Design based on Aditya Ojha's portfolio";
 const BANNED = [
-  /aditya/i, // his name anywhere except the credit line
+  /aditya/i,
   /\bojha\b/i,
   /adityakodez/i,
   /akoder/i,
@@ -37,7 +36,7 @@ for (const file of files) {
   const rel = relative(DIST, file);
   for (const re of BANNED) if (re.test(rel)) hits.push(`${rel}: file name matches ${re}`);
   if (!TEXT.test(file)) continue;
-  const text = readFileSync(file, "utf8").split(ALLOWED).join("");
+  const text = readFileSync(file, "utf8");
   for (const re of BANNED) {
     const m = text.match(re);
     if (m) {
