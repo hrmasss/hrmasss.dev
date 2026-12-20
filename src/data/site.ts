@@ -119,7 +119,8 @@ export const about = [
 
 // One line, easy to drop: delete this and the About list loses its last item.
 export const forwardDeployed = {
-  lead: "Most of my work has been forward-deployed",
+  lead: "Most of my work has been",
+  term: "forward-deployed",
   body: "built next to the people who use it, on the factory floor and beside the CEO whose project it was.",
 };
 
