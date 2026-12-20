@@ -1,0 +1,65 @@
+---
+import { work } from "../data/site";
+const clip =
+  "polygon(1% 2%, 12% 0.5%, 25% 1.5%, 38% 0%, 54% 1%, 69% 0.5%, 83% 1.5%, 98% 0%, 99% 14%, 98.5% 31%, 100% 48%, 99% 65%, 99.5% 82%, 98% 99%, 84% 98%, 70% 100%, 55% 98.5%, 40% 99.5%, 25% 98%, 11% 99.5%, 0% 98%, 1% 82%, 0% 65%, 1.5% 48%, 0.5% 31%, 1% 15%)";
+const rowBase = "group micro-transition flex min-h-11 items-center gap-2 rounded-sm px-3 py-2";
+---
+<section class="border-t border-dashed pt-6">
+  <h2 class="no-js-visible section-heading mb-3">Work</h2>
+  <div class="flex flex-col gap-5 px-4 sm:px-6">
+    {work.map((group) => (
+      <div>
+        <button type="button" aria-expanded="true" data-year-toggle class="group mb-1 flex min-h-10 cursor-pointer select-none items-center gap-1.5 rounded-sm px-1 py-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/40">
+          <img alt="" draggable="false" loading="lazy" width="64" height="64" decoding="async" class="-my-1 size-10 shrink-0 -rotate-6 transition-transform duration-200 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:-rotate-12 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:group-focus-visible:-rotate-12 motion-reduce:rotate-0 motion-reduce:transition-none" style="color:transparent" src="/images/portfolio-stickers/work-open.svg" />
+          <span class="relative isolate -rotate-2 px-2.5 py-1 font-serif text-xl italic leading-none text-foreground transition-transform duration-200 motion-safe:group-hover:rotate-0 motion-safe:group-focus-visible:rotate-0 motion-reduce:rotate-0 motion-reduce:transition-none">
+            <span aria-hidden="true" class="absolute inset-0 -z-10 bg-muted/70" style={`clip-path:${clip}`}></span>
+            <span aria-hidden="true" class="absolute inset-0 -z-10 opacity-[0.08]" style={`background-image:radial-gradient(var(--foreground, #171717) 0.45px, transparent 0.65px);background-size:3px 3px;clip-path:${clip}`}></span>
+            {group.year}
+          </span>
+        </button>
+        <div aria-hidden="false" class="grid transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none grid-rows-[1fr] opacity-100">
+          <ul class="ml-2 min-h-0 overflow-hidden">
+            {group.items.map((item) => {
+              const text = (
+                <span class="min-w-0 flex-1 truncate text-sm font-medium transition-colors group-hover:text-primary group-focus-visible:text-primary">
+                  <span class={`inline font-medium text-foreground ${item.href ? "group-hover:text-primary group-focus-visible:text-primary" : ""}`}>{item.title}</span>
+                  <span class="ml-2 inline font-normal text-muted-foreground md:ml-4">{item.summary}</span>
+                </span>
+              );
+              return (
+                <li class="relative">
+                  {item.href ? (
+                    <a class={`${rowBase} hover:bg-muted/40 focus-visible:bg-muted/40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/20`} href={item.href} target="_blank" rel="noopener noreferrer">
+                      {text}
+                      <span class="sr-only"> (code on GitHub, opens in a new tab)</span>
+                      <span aria-hidden="true" class="inline-flex shrink-0 text-muted-foreground/30 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary group-focus-visible:-translate-y-0.5 group-focus-visible:translate-x-0.5 group-focus-visible:text-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" class="size-4"><use href="#si-arrow-up-right"></use></svg>
+                      </span>
+                    </a>
+                  ) : (
+                    <div class={rowBase}>{text}</div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  // Year folders open and close.
+  document.querySelectorAll<HTMLButtonElement>("[data-year-toggle]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const open = b.getAttribute("aria-expanded") !== "true";
+      const panel = b.nextElementSibling as HTMLElement;
+      b.setAttribute("aria-expanded", String(open));
+      panel.setAttribute("aria-hidden", String(!open));
+      panel.inert = !open;
+      panel.style.gridTemplateRows = open ? "1fr" : "0fr";
+      panel.style.opacity = open ? "1" : "0";
+    }),
+  );
+</script>

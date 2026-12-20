@@ -1,0 +1,85 @@
+---
+// Section rail, bottom fade and the phone menu, from the design (MIT).
+import header from "../styles/modules/site-header.module.css";
+interface Props { sections: { id: string; label: string }[] }
+const { sections } = Astro.props;
+const mark =
+  "pointer-events-none block h-0.5 w-full origin-left rounded-full motion-safe:transition-[background-color,scale,translate] motion-safe:duration-150 motion-safe:ease-[var(--motion-ease-standard,cubic-bezier(0.22,1,0.36,1))] motion-safe:group-hover/rail-mark:scale-x-125 bg-muted-foreground/40 group-hover/rail-mark:bg-muted-foreground";
+---
+{sections.length > 0 && (
+  <nav aria-label="Sections" data-rail class="top-1/2 left-0 z-30 -translate-y-1/2 flex-col items-start gap-2 fixed hidden lg:flex">
+    <div aria-hidden="true" class="absolute inset-y-1 left-0 border-l border-dashed border-border/60"></div>
+    {sections.map((s) => (
+      <button type="button" aria-label={s.label} title={s.label} data-target={s.id} class="group/rail-mark -my-1.5 flex w-14 cursor-pointer items-center py-1.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring">
+        <span aria-hidden="true" class={mark} style="transform:scaleX(0.5)"></span>
+      </button>
+    ))}
+  </nav>
+)}
+<div class="pointer-events-none fixed bottom-0 left-0 right-0 z-50 mx-auto w-full max-w-[var(--frame-max-w)]">
+  <div aria-hidden="true" class="bottom-blur"></div>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 z-20" style="height:40px;background-image:repeating-conic-gradient(var(--muted) 0% 25%, transparent 0% 50%);background-size:8px 8px;-webkit-mask-image:linear-gradient(to top, black 0% 20%, rgba(0,0,0,0.8) 20% 40%, rgba(0,0,0,0.6) 40% 60%, rgba(0,0,0,0.4) 60% 80%, rgba(0,0,0,0.2) 80% 100%);mask-image:linear-gradient(to top, black 0% 20%, rgba(0,0,0,0.8) 20% 40%, rgba(0,0,0,0.6) 40% 60%, rgba(0,0,0,0.4) 60% 80%, rgba(0,0,0,0.2) 80% 100%)"></div>
+</div>
+<div class={`no-js-visible fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-6 z-50 md:hidden ${header.headerReveal}`}>
+  <div id="site-menu" class="site-menu" hidden>
+    <a href="/#projects">Work</a>
+    <a href="/resume">Resume</a>
+    <a href="/#socials">Contact</a>
+  </div>
+  <button type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu" data-menu-button class={`cursor-pointer ${header.tab} ${header.mobileTrigger}`}>
+    <span class={header.label}>Menu</span>
+    <span aria-hidden="true" class={header.tile}><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" class={header.plus}><use href="#si-plus"></use></svg></span>
+  </button>
+</div>
+
+<style is:global>
+  .site-menu { position: absolute; bottom: calc(100% + 10px); left: 0; min-width: 160px; padding: 6px; border: 1px solid var(--border); border-radius: 12px; background: var(--background); box-shadow: 0 8px 24px rgb(0 0 0 / 0.25); }
+  .site-menu a { display: block; padding: 9px 12px; border-radius: 8px; font-size: 14px; }
+  .site-menu a:hover, .site-menu a:focus-visible { background: var(--muted); }
+</style>
+
+<script>
+  // Section rail: the active mark is full width, neighbours taper off.
+  const rail = document.querySelector("[data-rail]");
+  if (rail) {
+    const marks = [...rail.querySelectorAll<HTMLButtonElement>("button")];
+    const secs = marks.map((b) => document.getElementById(b.dataset.target ?? ""));
+    const SCALE = [1, 11 / 14, 9 / 14, 0.5];
+    const IDLE = ["bg-muted-foreground/40", "group-hover/rail-mark:bg-muted-foreground"];
+    let active = -1;
+    const paint = () => {
+      const line = scrollY + innerHeight / 2;
+      let idx = 0;
+      secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top + scrollY <= line) idx = i; });
+      if (idx === active) return;
+      active = idx;
+      marks.forEach((b, i) => {
+        const bar = b.firstElementChild as HTMLElement | null;
+        if (!bar) return;
+        const d = Math.min(3, Math.abs(i - idx));
+        bar.style.transform = d === 0 ? "none" : `scaleX(${SCALE[d]})`;
+        bar.classList.toggle("bg-foreground", d === 0);
+        IDLE.forEach((c) => bar.classList.toggle(c, d !== 0));
+      });
+    };
+    marks.forEach((b, i) => b.addEventListener("click", () => {
+      const s = secs[i];
+      if (!s) return;
+      window.scrollTo({ top: i === 0 ? 0 : s.getBoundingClientRect().top + scrollY - 16, behavior: "smooth" });
+    }));
+    addEventListener("scroll", paint, { passive: true });
+    addEventListener("resize", paint);
+    paint();
+  }
+
+  // Phone menu.
+  const menuBtn = document.querySelector<HTMLButtonElement>("[data-menu-button]");
+  const menu = document.getElementById("site-menu");
+  if (menuBtn && menu) {
+    const set = (open: boolean) => { menu.hidden = !open; menuBtn.setAttribute("aria-expanded", String(open)); };
+    menuBtn.addEventListener("click", () => set(menu.hidden === true));
+    document.addEventListener("click", (e) => { if (!menu.contains(e.target as Node) && !menuBtn.contains(e.target as Node)) set(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+    menu.addEventListener("click", () => set(false));
+  }
+</script>

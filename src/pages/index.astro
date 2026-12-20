@@ -1,0 +1,35 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import Work from "../components/Work.astro";
+import Socials from "../components/Socials.astro";
+import OpenSource from "../components/OpenSource.astro";
+import Stack from "../components/Stack.astro";
+import About from "../components/About.astro";
+import Experience from "../components/Experience.astro";
+import Contributions from "../components/Contributions.astro";
+import Writing from "../components/Writing.astro";
+
+const hasPosts = (await getCollection("blog", ({ data }) => !data.draft)).length > 0;
+const sections = [
+  { id: "hero", label: "Top" },
+  { id: "projects", label: "Work" },
+  { id: "socials", label: "Socials" },
+  { id: "open-source", label: "Open source" },
+  { id: "skills", label: "Stack" },
+  { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
+  ...(hasPosts ? [{ id: "writing", label: "Writing" }] : []),
+];
+---
+<Base sections={sections}>
+  <div id="hero" class="bg-background scroll-mt-20"><Hero /></div>
+  <div id="projects" class="relative bg-background scroll-mt-20"><Work /></div>
+  <div id="socials" class="relative bg-background scroll-mt-20"><Socials /></div>
+  <div id="open-source" class="relative bg-background scroll-mt-20"><OpenSource /></div>
+  <div id="skills" class="relative bg-background scroll-mt-20"><Stack /></div>
+  <div id="about" class="relative bg-background scroll-mt-20"><About /></div>
+  <div id="experience" class="relative bg-background scroll-mt-20"><Experience /><Contributions /></div>
+  <Writing />
+</Base>

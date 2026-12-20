@@ -1,0 +1,19 @@
+---
+import { stack } from "../data/stack";
+---
+<section class="cv-auto border-t border-dashed pt-6">
+  <h2 class="no-js-visible section-heading">Stack</h2>
+  {stack.map((row) => (
+    <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-6 px-6 py-3.5 border-b">
+      <span class="shrink-0 w-36 font-mono text-xs tracking-wider text-muted-foreground">{row.label}</span>
+      <div class="flex flex-wrap gap-2 flex-1">
+        {row.items.map((item) => (
+          <div class="no-js-visible inline-flex items-center gap-1.5 rounded-lg border border-dashed px-3 py-1 text-sm text-muted-foreground">
+            <Fragment set:html={item.svg} />
+            <span class="font-medium">{item.name}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  ))}
+</section>

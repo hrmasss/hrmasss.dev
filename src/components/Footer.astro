@@ -1,0 +1,151 @@
+---
+import fs from "../styles/modules/footer-scene.module.css";
+import presence from "../styles/modules/presence-card.module.css";
+import { FooterEarth } from "./islands/footer-earth";
+import { footer, site } from "../data/site";
+
+const words = footer.quote.split(" ");
+const copyLabel = `col-start-1 row-start-1 whitespace-nowrap ${presence.copyLabel}`;
+const iconSlot =
+  "absolute inset-0 inline-flex items-center justify-center motion-safe:transition-[opacity,transform] motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none";
+---
+<footer data-footer-reveal class="relative w-full overflow-hidden bg-background">
+  <noscript><style is:inline>[data-footer-reveal] [data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; }</style></noscript>
+  <div data-footer-stack class={`relative z-10 mx-auto flex max-w-[var(--frame-max-w)] flex-col items-center px-6 pt-14 sm:pt-20 ${fs.stack}`}>
+    <figure class="max-w-sm text-center">
+      <blockquote class="text-balance font-serif text-2xl italic leading-snug text-foreground">
+        <p>
+          {words.map((w, i) => (
+            <Fragment>{i > 0 && " "}<span data-reveal class={`inline-block ${fs.word}`} style={`--word-delay:${i * 75}ms`}>{w}</span></Fragment>
+          ))}
+        </p>
+      </blockquote>
+      <figcaption data-reveal class={`mt-4 font-mono text-[10px] tracking-[0.12em] text-muted-foreground ${fs.item}`} style="--item-delay:0ms">{footer.quoteBy}</figcaption>
+    </figure>
+
+    <div data-reveal class={`mt-7 w-full max-w-[19rem] ${fs.item}`} style="--item-delay:160ms">
+      <div class="flex items-center gap-2.5">
+        <div class="relative size-7 shrink-0">
+          <div class={`absolute inset-0 flex items-center justify-center text-muted-foreground ${presence.artworkEnter}`}>
+            <img alt="" loading="lazy" width="28" height="28" decoding="async" class="size-full rounded-md object-cover grayscale" src="/images/avatar.jpg" />
+          </div>
+        </div>
+        <div class="relative min-w-0 flex-1">
+          <div class={presence.presenceEnter}>
+            <p class="truncate text-xs font-medium leading-tight tracking-tight text-foreground">{footer.presenceTitle}</p>
+            <p class="flex min-w-0 items-center gap-1.5 text-[11px] leading-tight text-muted-foreground"><span class="truncate">{footer.presenceLine}</span></p>
+          </div>
+        </div>
+        <button type="button" aria-label="Copy email address" data-copy={site.email} class="micro-transition inline-flex h-6 shrink-0 cursor-pointer items-center gap-1 rounded-md px-1.5 font-mono text-[10px] text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/20 motion-safe:active:scale-95">
+          <span aria-hidden="true" class="relative inline-flex shrink-0 size-3">
+            <span data-copy-icon="idle" class={`${iconSlot} opacity-100 scale-100 rotate-0`}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+            </span>
+            <span data-copy-icon="ok" class={`${iconSlot} text-green-500 pointer-events-none opacity-0 scale-50 -rotate-12`}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-full"><path d="M5 14L8.5 17.5L19 6.5"></path></svg>
+            </span>
+            <span data-copy-icon="bad" class={`${iconSlot} text-destructive pointer-events-none opacity-0 scale-50 -rotate-12`}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" class="size-full"><use href="#si-x"></use></svg>
+            </span>
+          </span>
+          <span aria-hidden="true" class="hidden overflow-hidden sm:grid">
+            <span data-copy-label="idle" class={copyLabel} style="opacity:1;transform:translateY(0px)">Copy email</span>
+            <span data-copy-label="ok" class={`${copyLabel} text-success`} style="opacity:0;transform:translateY(10px)">Copied!</span>
+            <span data-copy-label="bad" class={`${copyLabel} text-destructive`} style="opacity:0;transform:translateY(10px)">Copy failed</span>
+          </span>
+        </button>
+        <span class="sr-only" aria-live="polite" data-copy-status></span>
+      </div>
+    </div>
+
+    <div data-reveal class={`mt-5 flex flex-col items-center gap-1 ${fs.item}`} style="--item-delay:320ms">
+      <p class="text-center font-mono text-[11px] leading-relaxed tracking-[0.06em] text-muted-foreground">
+        Made with &lt;3 and lots of coffee.<img alt="" draggable="false" aria-hidden="true" loading="lazy" width="464" height="464" decoding="async" class="inline-block select-none object-contain ml-1.5 align-middle" style="color:transparent;width:1.6em;height:1.6em" src="/images/stickers/coffee.svg" />
+      </p>
+      <p class="text-center font-mono text-[10px] leading-relaxed tracking-[0.04em] text-muted-foreground">
+        Design based on Aditya Ojha's portfolio, MIT licence.
+      </p>
+    </div>
+  </div>
+
+  <div data-footer-earth aria-hidden="true" data-reveal class={`relative mt-2 h-48 select-none overflow-hidden sm:h-52 ${fs.earthStage}`}>
+    <div class="relative left-1/2 h-full w-[calc(100%+24px)] min-w-180 -translate-x-1/2">
+      <div data-earth-parallax class={`h-full origin-bottom ${fs.earthParallax}`}>
+        <FooterEarth client:visible />
+      </div>
+    </div>
+    <div class="absolute inset-x-4 top-1/2 z-10 flex -translate-y-1/2 justify-center">
+      <p class="liquid-glass flex flex-wrap items-center justify-center rounded-full px-5 py-1.5 font-mono text-[11px] tracking-[0.15em] text-muted-foreground">
+        <a href={`mailto:${site.email}`} class="flex flex-wrap items-center justify-center">
+          <span>Say hi at</span><img alt="" draggable="false" aria-hidden="true" loading="lazy" width="505" height="246" decoding="async" class="inline-block select-none object-contain ml-1.5" style="color:transparent;width:2.2em;height:1.07em" src="/images/stickers/app-badge.svg" /><span class="ml-1.5 font-medium tracking-normal text-foreground">{site.email}</span>
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll, earth parallax and copy email: the design's footer behaviour, without React.
+  const stack = document.querySelector<HTMLElement>("[data-footer-stack]");
+  const earth = document.querySelector<HTMLElement>("[data-footer-earth]");
+  const watch = (el: HTMLElement | null, margin: string, threshold: number) => {
+    if (!el) return;
+    if (!("IntersectionObserver" in window)) return el.setAttribute("data-visible", "true");
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        el.setAttribute("data-visible", "true");
+        io.disconnect();
+      }
+    }, { rootMargin: margin, threshold });
+    io.observe(el);
+  };
+  watch(stack, "0px 0px -120px 0px", 0.5);
+  watch(earth, "0px 0px -80px 0px", 0.1);
+
+  const parallax = document.querySelector<HTMLElement>("[data-earth-parallax]");
+  if (earth && parallax) {
+    const reset = () => {
+      parallax.style.setProperty("--earth-x", "0px");
+      parallax.style.setProperty("--earth-y", "0px");
+      parallax.style.setProperty("--earth-r", "0deg");
+    };
+    earth.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") return;
+      const b = earth.getBoundingClientRect();
+      const h = (e.clientX - b.left) / b.width - 0.5;
+      const v = (e.clientY - b.top) / b.height - 0.5;
+      parallax.style.setProperty("--earth-x", `${(h * 16).toFixed(2)}px`);
+      parallax.style.setProperty("--earth-y", `${(v * 8).toFixed(2)}px`);
+      parallax.style.setProperty("--earth-r", `${(h * 1.2).toFixed(2)}deg`);
+    });
+    earth.addEventListener("pointerleave", reset);
+    earth.addEventListener("pointercancel", reset);
+  }
+
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      let state: "ok" | "bad" = "ok";
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy ?? "");
+      } catch {
+        state = "bad";
+      }
+      const status = b.parentElement?.querySelector("[data-copy-status]");
+      const show = (s: string) => {
+        b.querySelectorAll<HTMLElement>("[data-copy-label]").forEach((l) => {
+          const on = l.dataset.copyLabel === s;
+          l.style.opacity = on ? "1" : "0";
+          l.style.transform = on ? "none" : "translateY(10px)";
+        });
+        b.querySelectorAll<HTMLElement>("[data-copy-icon]").forEach((i) => {
+          const on = i.dataset.copyIcon === s;
+          i.style.opacity = on ? "1" : "0";
+          i.style.transform = on ? "none" : "scale(0.5) rotate(-12deg)";
+        });
+      };
+      show(state);
+      if (status) status.textContent = state === "ok" ? "Email address copied" : "Copy failed";
+      setTimeout(() => show("idle"), 1600);
+    }),
+  );
+</script>

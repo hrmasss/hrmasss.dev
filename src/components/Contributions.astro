@@ -1,0 +1,23 @@
+---
+// GitHub contributions, fetched once at build time. No client-side fetching.
+import { GitHubActivity } from "./islands/github-activity";
+import { fetchGithubData } from "../lib/github";
+import { buildActivityCalendar, encodeCompactCalendar } from "../lib/github-activity";
+import { githubSectionConfig } from "../lib/github-config";
+import { site } from "../data/site";
+
+let compact = null;
+try {
+  const contributions = await fetchGithubData(site.github);
+  const calendar = buildActivityCalendar(contributions, githubSectionConfig.minWeeks);
+  if (calendar) compact = encodeCompactCalendar(calendar, githubSectionConfig.minWeeks);
+} catch (error) {
+  if (process.env.REQUIRE_CONTRIBUTIONS) throw error;
+  console.warn(`[contributions] skipped: ${(error as Error).message}`);
+}
+---
+{compact && (
+  <div class="border-t border-dashed p-2">
+    <GitHubActivity client:visible compact={compact} />
+  </div>
+)}

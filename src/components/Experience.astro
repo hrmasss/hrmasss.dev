@@ -1,0 +1,13 @@
+---
+import Card from "./Card.astro";
+import { experience, site } from "../data/site";
+---
+<section class="cv-auto border-t border-dashed pt-8">
+  <h2 class="no-js-visible section-heading mb-3">Experience</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2">
+    {experience.map((e) => <Card href={site.resume} title={e.company} meta={`${e.role} • ${e.years}`} icon="briefcase" />)}
+  </div>
+  <div class="flex items-center justify-center border-y py-4">
+    <a class="flex cursor-pointer items-center gap-2 font-sans text-xs text-muted-foreground transition-colors hover:text-foreground" href={site.resume}>Full resume</a>
+  </div>
+</section>

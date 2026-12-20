@@ -1,0 +1,26 @@
+---
+// A row card from the design's expandable grid (MIT).
+import grid from "../styles/modules/expandable-grid.module.css";
+interface Props { href: string; title: string; meta: string; icon: "briefcase" | "pen"; external?: boolean }
+const { href, title, meta, icon, external = false } = Astro.props;
+const svg = 'xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+const icons = {
+  briefcase: `<svg ${svg}><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"></path></svg>`,
+  pen: `<svg ${svg}><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>`,
+};
+---
+<div class={grid.card}>
+  <a class={grid.link} href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+    <div class={grid.row}>
+      <div class={grid.iconBox}><Fragment set:html={icons[icon]} /></div>
+      <div class={grid.meta}>
+        <h3 class={grid.title}>{title}</h3>
+        <p class={grid.domain}>{meta}</p>
+      </div>
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" class={grid.arrow}><use href="#si-arrow-up-right"></use></svg>
+    </div>
+  </a>
+  <div class={grid.ring}></div>
+  <div class={`blueprint-bg ${grid.hatch}`}></div>
+  <div class={grid.shine}></div>
+</div>

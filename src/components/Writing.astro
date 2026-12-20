@@ -1,0 +1,18 @@
+---
+import { getCollection } from "astro:content";
+import Card from "./Card.astro";
+const posts = (await getCollection("blog", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 4);
+const fmt = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+---
+{posts.length > 0 && (
+  <div id="writing" class="relative bg-background scroll-mt-20">
+    <section class="cv-auto border-t border-dashed pt-8">
+      <h2 class="no-js-visible section-heading mb-3">Writing</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2">
+        {posts.map((p) => <Card href={`/blog/${p.id}`} title={p.data.title} meta={fmt.format(p.data.date)} icon="pen" />)}
+      </div>
+    </section>
+  </div>
+)}

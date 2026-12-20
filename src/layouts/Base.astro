@@ -1,0 +1,81 @@
+---
+import "../styles/global.css";
+import Sprite from "../components/Sprite.astro";
+import Header from "../components/Header.astro";
+import FrameGutters from "../components/FrameGutters.astro";
+import Footer from "../components/Footer.astro";
+import SiteChrome from "../components/SiteChrome.astro";
+import { site } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  sections?: { id: string; label: string }[];
+  noindex?: boolean;
+}
+const { title = site.title, description = site.description, sections = [], noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = new URL("/og.png", site.url).href;
+---
+<!doctype html>
+<html lang="en" class="bg-background font-sans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="author" content={site.name} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name}: writing`} href="/feed.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="preload" href="/fonts/660acf689794c992-s.p.0lsanbtneewqp.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/d902bc2bfdd0a4cb-s.p.2rlzm4mj5kw8e.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // Theme before paint: saved choice, else the system setting.
+      (() => {
+        let t = null;
+        try { t = localStorage.getItem("theme"); } catch {}
+        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        const r = document.documentElement;
+        r.classList.add(t);
+        r.style.colorScheme = t;
+      })();
+    </script>
+    <!-- ANALYTICS BEACON: Cloudflare Web Analytics goes here. The owner turns it on in the
+         Cloudflare dashboard and pastes the beacon <script> tag on this line. Nothing loads until then. -->
+  </head>
+  <body class="antialiased">
+    <a href="#main-content" class="skip-to-content">Skip to content</a>
+    <Sprite />
+    <Header />
+    <FrameGutters />
+    <div data-site-frame class="relative mx-auto w-full max-w-[var(--frame-max-w)]">
+      <div data-site-surface class="relative w-full border-x bg-muted/20">
+        <main id="main-content" class="relative flex min-h-dvh flex-col gap-y-4 overflow-x-clip bg-background pt-0 xl:overflow-x-visible">
+          <slot />
+        </main>
+        <Footer />
+      </div>
+    </div>
+    <SiteChrome sections={sections} />
+  </body>
+</html>
