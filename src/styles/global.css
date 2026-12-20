@@ -258,6 +258,11 @@ body {
       0 10px 28px -12px rgb(0 0 0 / 0.35);
   }
 
+  /* Dark mode sits over the bright side of the globe: more body so the text stays readable. */
+  .dark .liquid-glass {
+    background-color: color-mix(in oklab, var(--background) 82%, transparent);
+  }
+
   /* -------------------------------------------------------------------------
      Bottom fade (app/page.tsx)
 
