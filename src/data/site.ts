@@ -34,7 +34,7 @@ export const work: { year: string; items: WorkItem[] }[] = [
       { title: "Alveta", at: "SubscriptionPro", summary: "Multi-model AI chat platform", href: "https://alveta.ai/" },
       { title: "Oppora AI", at: "SoftStandard", summary: "Lead and email data pipelines" },
       { title: "Sailor Search", at: "Hours Media", summary: "Search API for agents and RAG" },
-      { title: "Heimdall", at: "Open source", summary: "Social media automation backend", href: "https://github.com/hrmasss/heimdall" },
+      { title: "Heimdall", at: "Hours Media", summary: "Social media automation backend", href: "https://github.com/hrmasss/heimdall" },
     ],
   },
   {
