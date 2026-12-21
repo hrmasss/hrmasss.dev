@@ -6,7 +6,7 @@ export const site = {
   url: "https://hrmasss.dev",
   title: "Hojayfa Rahman",
   description:
-    "Hojayfa Rahman, software engineer in Dhaka. AI products, full stack: privacy-first agents, tested support desks, applied ML.",
+    "Hojayfa Rahman, software engineer in Dhaka. AI products, full stack: privacy-first agents, support agents, applied ML.",
   location: "Dhaka, Bangladesh",
   email: "hi@hrmasss.dev",
   github: "hrmasss",
@@ -19,7 +19,7 @@ export const hero = {
   // Two halves so each stays on one line; the sticker sits after the first.
   headline: ["I build AI products", "and the backends under them."],
   description:
-    "Recently: a privacy-first AI concierge for ultra-high-net-worth travellers, an AI support desk that must pass a 300-question test before every change, and crop disease detection for farmers.",
+    "Recently: a privacy-first AI concierge for ultra-high-net-worth travellers, a bilingual AI support agent for a chat platform, and crop disease detection for farmers.",
 };
 
 // One list by year. `at` is where it was built; `href` only where a live site or public repo exists.
