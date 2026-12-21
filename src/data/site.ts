@@ -63,9 +63,9 @@ export const openSource = [
     isNew: true,
   },
   {
-    title: "Jelly Lab",
-    description: "A soft body sandbox. Drop jellies on a plate and squish them.",
-    href: "https://hrmasss.github.io/jelly-lab/",
+    title: "Fleet",
+    description: "A dispatch queue for coding agents. Keeps every runner busy and checks that finished work actually shipped.",
+    href: "https://github.com/hrmasss/fleet",
     sticker: "usage",
   },
   {
