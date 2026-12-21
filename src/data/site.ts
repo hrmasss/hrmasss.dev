@@ -90,7 +90,7 @@ export const about = [
   {
     lead: "Lately: privacy and cost",
     illustration: "spark",
-    body: "keeping wealthy clients' personal data away from language models, and cutting what a chat platform spends on models and documents.",
+    body: "keeping private clients' personal data away from language models, and cutting what a chat platform spends on models and documents.",
   },
 ];
 
