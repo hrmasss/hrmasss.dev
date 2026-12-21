@@ -64,7 +64,7 @@ export const openSource = [
   },
   {
     title: "Fleet",
-    description: "A dispatch queue for coding agents. Keeps every runner busy and checks that finished work actually shipped.",
+    description: "A dispatch queue for coding agents. Keeps every runner busy and checks that finished work shipped.",
     href: "https://github.com/hrmasss/fleet",
     sticker: "usage",
   },
