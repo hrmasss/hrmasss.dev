@@ -6,7 +6,7 @@ export const site = {
   url: "https://hrmasss.dev",
   title: "Hojayfa Rahman",
   description:
-    "Hojayfa Rahman, software engineer in Dhaka. Backends, data pipelines and AI agents, plus the tools people use to run them.",
+    "Hojayfa Rahman, software engineer in Dhaka. Full stack and AI products, and the backends under them.",
   location: "Dhaka, Bangladesh",
   email: "hi@hrmasss.dev",
   github: "hrmasss",
@@ -17,9 +17,9 @@ export const site = {
 
 export const hero = {
   // Two halves so each stays on one line; the sticker sits after the first.
-  headline: ["I build backends", "and AI systems."],
+  headline: ["I build AI products", "and the backends under them."],
   description:
-    "APIs, data pipelines and agent workflows, plus the screens people use to run them. Nearly three years in production, from a garment factory floor to B2B sales data.",
+    "Software engineer since 2023. Live production tracking on 17 garment lines, faster email verification for a B2B sales platform, and a privacy layer for ultra-high-net-worth clients.",
 };
 
 // One list by year. `at` is where it was built; `href` only where a live site or public repo exists.
@@ -30,10 +30,10 @@ export const work: { year: string; items: WorkItem[] }[] = [
     year: "2026",
     items: [
       { title: "AUREV", at: "SubscriptionPro", summary: "Private AI travel concierge for UHNW clients", href: "https://aurev.ai/" },
-      { title: "Soluta", at: "SubscriptionPro", summary: "Agri-fintech: cattle, crop disease ML, weather", href: "https://soluta.co/" },
-      { title: "Alveta", at: "SubscriptionPro", summary: "Multi-model AI chat platform", href: "https://alveta.ai/" },
-      { title: "Oppora AI", at: "SoftStandard", summary: "Lead and email data pipelines", href: "https://oppora.ai/" },
-      { title: "Sailor Search", at: "Hours Media", summary: "Search API for agents and RAG" },
+      { title: "Soluta", at: "SubscriptionPro", summary: "Agri-fintech: livestock, crop disease ML, weather", href: "https://soluta.co/" },
+      { title: "Alveta", at: "SubscriptionPro", summary: "AI chat platform: workspaces, cost control", href: "https://alveta.ai/" },
+      { title: "Oppora AI", at: "SoftStandard", summary: "Email verification, 27 min queue to 4", href: "https://oppora.ai/" },
+      { title: "Sailor Search", at: "Hours Media", summary: "Search API for agents and RAG", href: "https://sailorsearch.dev/" },
       { title: "Heimdall", at: "Hours Media", summary: "Social media automation backend", href: "https://github.com/hrmasss/heimdall" },
     ],
   },
@@ -41,7 +41,7 @@ export const work: { year: string; items: WorkItem[] }[] = [
     year: "2025",
     items: [
       { title: "Oppora Marketing", at: "SoftStandard", summary: "R&D lead for an AI marketing product" },
-      { title: "ProTrac", at: "Humana", summary: "Live tracking for garment factories" },
+      { title: "ProTrac", at: "Humana", summary: "Live tracking on 17 garment production lines" },
       { title: "TrueSpec", at: "Humana", summary: "Order intelligence for raw materials" },
     ],
   },
@@ -78,7 +78,7 @@ export const openSource = [
 
 export const about = [
   {
-    lead: "I'm Hojayfa. I build backends and AI systems",
+    lead: "I build AI products, full stack",
     illustration: "engine",
     body: "from the data model and APIs to the agents and the tools on top.",
   },
@@ -90,7 +90,7 @@ export const about = [
   {
     lead: "I have built for a garment factory floor",
     illustration: "spark",
-    body: "and for a B2B sales platform, where I replaced paid data vendors with our own pipelines.",
+    body: "and for a B2B sales platform, where I replaced paid data vendors with our own services.",
   },
 ];
 
@@ -98,7 +98,7 @@ export const about = [
 export const forwardDeployed = {
   lead: "Most of my work has been",
   term: "forward-deployed",
-  body: "built next to the people who use it, on the factory floor and beside the CEO whose project it was.",
+  body: "built next to the people who use it, from a garment factory floor to agency partners.",
 };
 
 export const experience = [
@@ -112,5 +112,5 @@ export const footer = {
   quote: "Simplicity is prerequisite for reliability.",
   quoteBy: "Edsger W. Dijkstra",
   presenceTitle: "Hojayfa Rahman",
-  presenceLine: "Backend, AI systems, full-stack.",
+  presenceLine: "Full stack and AI products.",
 };
