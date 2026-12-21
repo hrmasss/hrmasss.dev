@@ -83,14 +83,14 @@ export const about = [
     body: "from the data model and APIs to the agents and the tools on top.",
   },
   {
-    lead: "I usually own the whole thing",
+    lead: "I own what keeps it running",
     illustration: "stack",
-    body: "from the database and services to the interface and the servers it runs on.",
+    body: "releases, CI, backups and monitoring on AWS, and the model bill.",
   },
   {
-    lead: "I have built for a garment factory floor",
+    lead: "Lately: privacy and cost",
     illustration: "spark",
-    body: "and for a B2B sales platform, where I replaced paid data vendors with our own services.",
+    body: "keeping wealthy clients' personal data away from language models, and cutting what a chat platform spends on models and documents.",
   },
 ];
 
@@ -98,7 +98,7 @@ export const about = [
 export const forwardDeployed = {
   lead: "Most of my work has been",
   term: "forward-deployed",
-  body: "built next to the people who use it, from a garment factory floor to agency partners.",
+  body: "built next to the people who use it, from factory supervisors to travel advisors.",
 };
 
 export const experience = [
