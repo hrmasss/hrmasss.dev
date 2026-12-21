@@ -45,7 +45,7 @@ const verseInks = {
         <span class="whitespace-nowrap">{copy.headline[0]} <img alt="" draggable="false" aria-hidden="true" loading="eager" width="256" height="256" decoding="async" class={`inline-block select-none object-contain no-js-visible ${hero.headlineSticker}`} style="color:transparent;width:1.2em;height:1.2em" src="/images/stickers/crt-monitor.svg" /></span>{" "}
         <span class="whitespace-nowrap">{copy.headline[1]}</span>
       </h1>
-      <p class={`no-js-visible mt-2 text-sm text-muted-foreground max-sm:text-xs ${hero.description}`}>{copy.description}</p>
+      <p class={`no-js-visible mt-2 text-sm text-muted-foreground max-sm:text-xs ${hero.description}`}>{copy.description.split(/(\S*\w-\w\S*)/).map((part, i) => (i % 2 ? <span class="whitespace-nowrap">{part}</span> : part))}</p>
     </div>
   </div>
 </section>
